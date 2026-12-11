@@ -42,7 +42,9 @@ The token set covers the roles the current component set needs, not the full ups
 - `PrimerLabel`: outlined pill for short metadata.
 - `PrimerIcon` and `Octicons`: a subset of GitHub's Octicons.
 - `PrimerUnderlineNav`: tab navigation with an underline on the selected item.
-- `PrimerBox`, `PrimerDivider`, `PrimerActionRow`: bordered list with clickable rows.
+- `PrimerBox`, `PrimerDivider`, `PrimerActionRow`: bordered list with clickable and selectable rows.
+- `PrimerIconButton`: borderless button with an icon.
+- `PrimerNavListItem`: vertical navigation item.
 
 More components (checkbox, radio, tooltip, dialog) are planned. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
