@@ -45,6 +45,7 @@ The token set covers the roles the current component set needs, not the full ups
 - `PrimerBox`, `PrimerDivider`, `PrimerActionRow`: bordered list with clickable and selectable rows.
 - `PrimerIconButton`: borderless button with an icon.
 - `PrimerNavListItem`: vertical navigation item.
+- `PrimerCounter`: count badge for navigation items.
 
 More components (checkbox, radio, tooltip, dialog) are planned. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
