@@ -19,7 +19,7 @@ Every interactive component needs rest, hover (where applicable to the target pl
 
 ## Adding a platform target
 
-The Gradle setup currently only builds a JVM desktop target. Adding Android, iOS, or Wasm targets is welcome as long as it doesn't require any Android-only or platform-only API in `commonMain`.
+The Gradle setup currently builds Android and JVM desktop targets. Adding iOS or Wasm targets is welcome as long as it doesn't require any Android-only or platform-only API in `commonMain`.
 
 ## Pull requests
 

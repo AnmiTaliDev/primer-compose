@@ -12,6 +12,8 @@ Primer Compose is an unofficial, from-scratch implementation of GitHub's Primer 
 ## Dependencies
 
 - JDK 21 or newer
+- Android SDK with platform 37
+- Android Gradle Plugin 9.5.3
 - Kotlin 2.2.21
 - Compose Multiplatform 1.12.0 (`org.jetbrains.compose.foundation`, `org.jetbrains.compose.ui`)
 - Gradle, via the included wrapper
@@ -33,11 +35,17 @@ The token set covers the roles the current component set needs, not the full ups
 
 - `PrimerButton`: `Default`, `Primary`, and `Danger` variants, each with rest/hover/pressed/focus/disabled states driven by `InteractionSource`.
 
-More components (text field, checkbox, radio, avatar, badge, card, tooltip, spinner, dialog) are planned. See [CONTRIBUTING.md](CONTRIBUTING.md).
+- `PrimerCard`: bordered container.
+- `PrimerTextField`: single-line text input with focus and disabled states.
+- `PrimerSpinner`: indeterminate progress indicator.
+- `PrimerAvatar`: circular image with a placeholder.
+- `PrimerLabel`: outlined pill for short metadata.
+
+More components (checkbox, radio, tooltip, dialog) are planned. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Platform scope
 
-This release ships a `commonMain` token/theme/component layer plus a JVM desktop target and sample app. Android, iOS, and Wasm targets aren't wired up in the Gradle build yet; nothing in the source depends on an Android-only API, so adding those targets is a build configuration change rather than a rewrite.
+This release ships a `commonMain` token/theme/component layer with Android and JVM desktop targets, plus a desktop sample app. iOS and Wasm targets aren't wired up in the Gradle build yet.
 
 ## Trademark and disclaimer
 
