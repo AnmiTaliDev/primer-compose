@@ -11,7 +11,8 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -25,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextAlign
 import dev.anmitali.primercompose.PrimerTheme
 import dev.anmitali.primercompose.token.PrimerBaseColorLight
@@ -145,6 +147,7 @@ fun PrimerButton(
     modifier: Modifier = Modifier,
     variant: PrimerButtonVariant = PrimerButtonVariant.Default,
     enabled: Boolean = true,
+    icon: ImageVector? = null,
     shape: Shape = RoundedCornerShape(PrimerTheme.radius.default),
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
 ) {
@@ -180,7 +183,7 @@ fun PrimerButton(
 
     val controlSize = PrimerTheme.controlSizes.medium
 
-    Box(
+    Row(
         modifier = modifier
             .defaultMinSize(minHeight = controlSize.size)
             .clip(shape)
@@ -196,8 +199,10 @@ fun PrimerButton(
                 horizontal = controlSize.paddingInline.normal,
                 vertical = controlSize.paddingBlock,
             ),
-        contentAlignment = Alignment.Center,
+        horizontalArrangement = Arrangement.spacedBy(controlSize.gap, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
+        if (icon != null) PrimerIcon(icon, contentDescription = null, tint = fgColor)
         BasicText(
             text = text,
             style = PrimerTheme.typography.body.medium.copy(color = fgColor, textAlign = TextAlign.Center),
