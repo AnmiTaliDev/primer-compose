@@ -20,6 +20,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import dev.anmitali.primercompose.PrimerTheme
 
@@ -52,6 +54,7 @@ fun PrimerDivider(modifier: Modifier = Modifier) {
 fun PrimerActionRow(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    selected: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
@@ -60,15 +63,18 @@ fun PrimerActionRow(
     val isFocused by interactionSource.collectIsFocusedAsState()
     val background = when {
         isPressed -> PrimerTheme.colorScheme.controlBgColorHover
-        isHovered -> PrimerTheme.colorScheme.bgColorMuted
+        selected || isHovered -> PrimerTheme.colorScheme.bgColorMuted
         else -> Color.Transparent
     }
     val focusColor = if (isFocused) PrimerTheme.colorScheme.borderColorAccentEmphasis else Color.Transparent
+    val markerColor = if (selected) PrimerTheme.colorScheme.borderColorAccentEmphasis else Color.Transparent
+    val markerWidth = PrimerTheme.borderWidth.thicker
 
     Column(
         modifier = modifier
             .fillMaxWidth()
             .background(background)
+            .drawBehind { drawRect(markerColor, size = Size(markerWidth.toPx(), size.height)) }
             .border(PrimerTheme.borderWidth.thick, focusColor)
             .clickable(interactionSource = interactionSource, indication = null, onClick = onClick)
             .padding(PrimerTheme.spacing.stack.padding.normal),
