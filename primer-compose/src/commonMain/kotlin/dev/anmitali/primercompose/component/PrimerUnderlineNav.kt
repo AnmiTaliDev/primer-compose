@@ -33,6 +33,7 @@ import dev.anmitali.primercompose.PrimerTheme
 data class PrimerNavItem(
     val title: String,
     val icon: ImageVector,
+    val count: Int? = null,
 )
 
 @Composable
@@ -88,6 +89,7 @@ private fun PrimerUnderlineNavTab(item: PrimerNavItem, selected: Boolean, onClic
                 ),
                 softWrap = false,
             )
+            if (item.count != null) PrimerCounter(item.count)
         }
         Box(
             modifier = Modifier

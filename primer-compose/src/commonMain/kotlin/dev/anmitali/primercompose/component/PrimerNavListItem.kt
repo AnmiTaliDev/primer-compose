@@ -31,6 +31,7 @@ fun PrimerNavListItem(
     selected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    count: Int? = null,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val isHovered by interactionSource.collectIsHoveredAsState()
@@ -59,10 +60,12 @@ fun PrimerNavListItem(
         PrimerIcon(icon, contentDescription = null)
         BasicText(
             text = title,
+            modifier = Modifier.weight(1f),
             style = PrimerTheme.typography.body.medium.copy(
                 color = PrimerTheme.colorScheme.fgColorDefault,
                 fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
             ),
         )
+        if (count != null) PrimerCounter(count)
     }
 }
