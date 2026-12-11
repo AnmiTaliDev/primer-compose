@@ -35,6 +35,9 @@ data class PrimerColorScheme(
     val controlFgColorDisabled: Color,
     val controlBorderColorRest: Color,
     val controlBorderColorDisabled: Color,
+    val bgColorInset: Color,
+    val bgColorNeutralMuted: Color,
+    val underlineNavBorderColorActive: Color,
 )
 
 val PrimerLightColorScheme: PrimerColorScheme = run {
@@ -76,6 +79,9 @@ val PrimerLightColorScheme: PrimerColorScheme = run {
         controlFgColorDisabled = neutral.c8,
         controlBorderColorRest = neutral.c6,
         controlBorderColorDisabled = neutral.c8.copy(alpha = 0.1f),
+        bgColorInset = neutral.c1,
+        bgColorNeutralMuted = Color(0x1F818B98),
+        underlineNavBorderColorActive = Color(0xFFFD8C73),
     )
 }
 
@@ -118,5 +124,8 @@ val PrimerDarkColorScheme: PrimerColorScheme = run {
         controlFgColorDisabled = neutral.c8,
         controlBorderColorRest = neutral.c7,
         controlBorderColorDisabled = neutral.c8.copy(alpha = 0.1f),
+        bgColorInset = neutral.c0,
+        bgColorNeutralMuted = Color(0x33656C76),
+        underlineNavBorderColorActive = Color(0xFFF78166),
     )
 }
