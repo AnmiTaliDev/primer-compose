@@ -40,6 +40,9 @@ The token set covers the roles the current component set needs, not the full ups
 - `PrimerSpinner`: indeterminate progress indicator.
 - `PrimerAvatar`: circular image with a placeholder.
 - `PrimerLabel`: outlined pill for short metadata.
+- `PrimerIcon` and `Octicons`: a subset of GitHub's Octicons.
+- `PrimerUnderlineNav`: tab navigation with an underline on the selected item.
+- `PrimerBox`, `PrimerDivider`, `PrimerActionRow`: bordered list with clickable rows.
 
 More components (checkbox, radio, tooltip, dialog) are planned. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -54,6 +57,8 @@ This project is an independent, unofficial reimplementation of the publicly docu
 ## Acknowledgments
 
 Design tokens, naming, and semantics are derived from [primer/primitives](https://github.com/primer/primitives) (MIT licensed), GitHub's open-source Primer design system.
+
+Icon paths are from [primer/octicons](https://github.com/primer/octicons), MIT licensed. See [OCTICONS_LICENSE](primer-compose/OCTICONS_LICENSE).
 
 ## Documentation
 
