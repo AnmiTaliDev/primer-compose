@@ -46,6 +46,7 @@ The token set covers the roles the current component set needs, not the full ups
 - `PrimerIconButton`: borderless button with an icon.
 - `PrimerNavListItem`: vertical navigation item.
 - `PrimerCounter`: count badge for navigation items.
+- `PrimerToggleSwitch`: on and off switch.
 
 More components (checkbox, radio, tooltip, dialog) are planned. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
